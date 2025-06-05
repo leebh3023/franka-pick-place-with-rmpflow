@@ -5,7 +5,7 @@ from isaacsim.storage.native import get_assets_root_path
 import isaacsim.core.api.tasks as tasks
 from typing import Optional
 import numpy as np
-
+from isaacsim.core.api.robots import Robot
 
 class PickPlace(tasks.PickPlace):
     def __init__(
@@ -29,11 +29,14 @@ class PickPlace(tasks.PickPlace):
 
     def set_robot(self) -> SingleManipulator:
         assets_root_path = get_assets_root_path()
-        # 프랑카 USD 파일 경로 (필요시 사용자에 맞게 경로 조정)
         asset_path = assets_root_path + "/Isaac/Robots/Franka/franka.usd"
-
+        
+        
         # 프랑카 로봇을 stage에 추가
         add_reference_to_stage(usd_path=asset_path, prim_path="/World/Franka")
+        add_reference_to_stage(usd_path=asset_path, prim_path="/World/Franka2")
+        franka1 = Robot(prim_path= "/World/Franka",position= np.array([1.0, 0.0, 0.0]))
+        franka2 = Robot(prim_path= "/World/Franka2",position= np.array([-0.5, 0.0, 0.0]))
 
         # 프랑카 병렬 그리퍼 정의
         gripper = ParallelGripper(
