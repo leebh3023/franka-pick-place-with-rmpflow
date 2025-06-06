@@ -5,6 +5,7 @@ from isaacsim.core.api import World
 import numpy as np
 from tasks.pick_place import PickPlace
 from controllers.pick_place import PickPlaceController
+from controllers.pick_placecopy import PickPlaceControllercopy
 
 # 시뮬레이션 세계 생성
 my_world = World(stage_units_in_meters=1.0)
@@ -19,10 +20,14 @@ my_world.add_task(my_task)
 my_world.reset()
 
 # 로봇 객체 획득
-my_franka = my_world.scene.get_object("franka_robot")
+my_franka = my_world.scene.get_object("franka_robot1")
+my_franka2= my_world.scene.add(my_task.manip2)
 
 # 프랑카 전용 PickPlaceController 초기화
 my_controller = PickPlaceController(name="controller", robot_articulation=my_franka, gripper=my_franka.gripper)
+
+# franka2 전용 PickPlaceControllercopy 초기화
+franka2_controller = PickPlaceController(name='frank2_controller', robot_articulation=my_franka2, gripper=my_franka2.gripper)
 
 # 태스크 파라미터 가져오기
 task_params = my_world.get_task("franka_pick_place").get_params()
@@ -36,6 +41,7 @@ while simulation_app.is_running():
         if my_world.current_time_step_index == 0:
             my_world.reset()
             my_controller.reset()
+            franka2_controller.reset()
 
         observations = my_world.get_observations()
 
