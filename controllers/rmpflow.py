@@ -6,9 +6,9 @@ class RMPFlowController(mg.MotionPolicyController):
     def __init__(self, name: str, robot_articulation: Articulation, physics_dt: float = 1.0 / 60.0) -> None:
         # 프랑카 로봇의 RMPFlow 정의
         self.rmpflow = mg.lula.motion_policies.RmpFlow(
-            robot_description_path="my_frank_project/rmpflow/robot_descriptor.yaml",         # 조인트 정의 등
-            rmpflow_config_path="my_frank_project/rmpflow/franka_rmpflow_common.yaml",       # RMP 노드 구성 설정
-            urdf_path="/home/lbh/isaacsim-4.5/my_frank_project/franka_description/robots/panda_arm_hand.urdf",  # URDF 경로
+            robot_description_path="my_project/my_frank_project/franka1/rmpflow/robot_descriptor.yaml",         # 조인트 정의 등
+            rmpflow_config_path="my_project/my_frank_project/franka1/rmpflow/franka_rmpflow_common.yaml",       # RMP 노드 구성 설정
+            urdf_path="/home/lbh/isaac-sim-4.5.0/my_project/my_frank_project/franka1/franka_description/robots/panda_arm_hand.urdf",  # URDF 경로
             end_effector_frame_name="gripper_center",                                            # 프랑카 손 프레임
             maximum_substep_size=0.00334
         )

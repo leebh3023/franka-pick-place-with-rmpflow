@@ -1,0 +1,28 @@
+api_version: 1.0
+
+# 7자유도 관절 (Franka 팔 관절)
+cspace:
+  - panda_joint1
+  - panda_joint2
+  - panda_joint3
+  - panda_joint4
+  - panda_joint5
+  - panda_joint6
+  - panda_joint7
+
+# URDF에서 확인한 루트 링크
+root_link: panda_link0
+
+# 초기 자세 (Franka 기본 자세)
+default_q: [0.0, -0.785, 0.0, -2.356, 0.0, 1.571, 0.785]
+
+# 그리퍼는 고정된 열림 상태로 설정
+cspace_to_urdf_rules:
+  - {name: panda_finger_joint1, rule: fixed, value: 0.02}
+  - {name: panda_finger_joint2, rule: fixed, value: 0.02}
+
+# Task space 정의는 현재 생략
+composite_task_spaces: []
+
+# 충돌 스피어는 초기에는 비워두고, 필요시 추가
+collision_spheres: []
