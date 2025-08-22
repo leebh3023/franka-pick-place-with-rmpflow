@@ -11,7 +11,7 @@ from controllers.pick_placecopy import PickPlaceControllercopy
 my_world = World(stage_units_in_meters=1.0)
 
 # 목표 위치 설정 (프랑카1의 큐브 목표 위치)
-target_position = np.array([0.8, 0.6, 0])
+target_position = np.array([0.8, -0.4, 0])
 target_position[2] = 0.0515 / 2.0  # 큐브 절반 높이만큼 올림
 
 # 프랑카 전용 PickPlace 태스크 추가
@@ -77,7 +77,7 @@ while simulation_app.is_running():
             print("joint_positions before forward:", robot2_obs["joint_positions"])
             actions2 = franka2_controller.forward(
                 picking_position=cube2_obs["position"],
-                placing_position=np.array([-0.8, -0.1, 0.05]),  # 프랑카2 목표 위치 (임의)
+                placing_position=np.array([-0.2, 0.4, 0.05]),  # 프랑카2 목표 위치 (임의)
                 current_joint_positions=robot2_obs["joint_positions"],          #지금 얘가 문제임. 자꾸 none값을 받음.
                 end_effector_offset=np.array([0.0, 0.0, -0.001])
             )

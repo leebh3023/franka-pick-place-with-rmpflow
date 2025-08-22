@@ -26,7 +26,7 @@ class PickPlace(tasks.PickPlace):
             offset=offset,
         )
         # 두 번째 큐브 관련 초기 설정
-        self._cube2_initial_position = np.array([0.3, -0.3, 0.0515])
+        self._cube2_initial_position = np.array([0.4, -0.25, 0.0515])
         self._cube2_initial_orientation = np.array([1, 0, 0, 0])
         self._cube2_size = np.array([0.0515, 0.0515, 0.0515])
         self._cube2 = None  # 나중에 생성됨
@@ -126,7 +126,7 @@ class PickPlace(tasks.PickPlace):
         # 첫 번째 로봇
         self.franka1 = CustomFranka(
             prim_path="/World/Franka1",
-            position=np.array([0.9, 0.0, 0.0]),
+            position=np.array([0.85, 0.0, 0.0]),
             name="franka_robot1"
         )
 
